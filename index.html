@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Hoops 1v1 | Pro Arcade</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Main Scoreboard -->
+        <div id="hud" class="hidden">
+            <div class="scoreboard">
+                <div class="team player-team">
+                    <span id="p1-label" class="label">P1</span>
+                    <span id="p1-score" class="score-val">00</span>
+                </div>
+                <div class="game-clock-container">
+                    <div id="timer">02:00</div>
+                    <div id="shot-clock">24</div>
+                </div>
+                <div class="team p2-team">
+                    <span id="p2-score" class="score-val">00</span>
+                    <span id="p2-label" class="label">P2</span>
+                </div>
+            </div>
+
+            <div id="status-bar">
+                <div id="possession-display">LOOSE BALL</div>
+                <div id="protection-indicator" class="hidden">PROTECTED</div>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Skill UI -->
+        <div id="skills-ui" class="hidden">
+            <div id="p1-skill" class="skill-item">
+                <div class="skill-key">H</div>
+                <div class="skill-label">P1 CROSSOVER</div>
+                <div class="cooldown-bg">
+                    <div id="p1-crossover-cooldown" class="cooldown-fill"></div>
+                </div>
+            </div>
+            <div id="p2-skill" class="skill-item">
+                <div class="skill-key">J</div>
+                <div class="skill-label">P2 CROSSOVER</div>
+                <div class="cooldown-bg">
+                    <div id="p2-crossover-cooldown" class="cooldown-fill p2-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Shooting Meter -->
+        <div id="meter-container" class="hidden">
+            <div id="meter-bg">
+                <div id="meter-target"></div>
+                <div id="meter-fill"></div>
+            </div>
+            <div class="meter-label">RELEASE!</div>
+        </div>
+
+        <!-- Overlays -->
+        <div id="overlay" class="overlay">
+            <!-- Start Screen -->
+            <div id="start-screen" class="menu-box">
+                <h1 class="title">STREET HOOPS</h1>
+                <div class="menu-content">
+                    <div class="menu-actions">
+                        <button id="single-btn" class="main-btn">SINGLE PLAYER</button>
+                        <button id="local-btn" class="main-btn">LOCAL 2 PLAYER</button>
+                        <button id="rules-btn" class="sub-btn">RULES</button>
+                    </div>
+                    <div class="controls-grid">
+                        <div class="c-row"><span>SINGLE</span> P1 vs AI Rival</div>
+                        <div class="c-row"><span>LOCAL</span> P1 vs P2 on one keyboard</div>
+                        <div class="c-row"><span>P1 MOVE</span> WASD + Left Shift sprint</div>
+                        <div class="c-row"><span>P1 ACTIONS</span> F shoot, G steal, H crossover</div>
+                        <div class="c-row"><span>P2 MOVE</span> Arrow keys + Right Shift sprint</div>
+                        <div class="c-row"><span>P2 ACTIONS</span> L shoot, K steal, J crossover</div>
+                        <div class="c-row"><span>P</span> Pause / <span>R</span> Restart</div>
+                    </div>
+                    <div id="rules-panel" class="rules-panel hidden">
+                        <h2>GAME RULES</h2>
+                        <ul>
+                            <li>Score more than the other player before the 2-minute clock expires.</li>
+                            <li>Each possession has a 24-second shot clock.</li>
+                            <li>Every reset starts with a check ball before play becomes live.</li>
+                            <li>P1 holds F to shoot. P2 holds L to shoot.</li>
+                            <li>Close defenders contest shots and lower the make chance.</li>
+                            <li>Shots from deep are worth 3 points. All other makes are worth 2.</li>
+                            <li>The ball goes to the opposite player after a shot clock violation or out-of-bounds touch.</li>
+                            <li>Use G or K to steal, but protected ball handlers cannot be stripped right away.</li>
+                            <li>After a made basket, the player who was scored on gets possession.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="pause-screen" class="menu-box hidden">
+                <h2 class="title-sm">PAUSED</h2>
+                <div class="pause-actions">
+                    <button id="resume-btn" class="main-btn">RESUME</button>
+                    <button id="restart-btn-pause" class="sub-btn">RESTART</button>
+                    <button id="exit-btn-pause" class="sub-btn">EXIT</button>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="menu-box hidden">
+                <h2 id="result-text" class="title-sm">GAME OVER</h2>
+                <div class="final-score-display">
+                    <span id="final-p1">0</span> - <span id="final-p2">0</span>
+                </div>
+                <button id="rematch-btn" class="main-btn">REMATCH</button>
+            </div>
+        </div>
+
+        <!-- On-screen feedback -->
+        <div id="announcer" class="hidden">3 POINTER!</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
